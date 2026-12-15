@@ -1,0 +1,56 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+develop-eggs/
+eggs/
+parts/
+sdist/
+wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS / Editor / IDE files
+.DS_Store
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# SENTINEL local runtime data, backups, archives, and temporary files
+sentinel.db
+sentinel.db-*
+*.db
+*.sqlite
+*.sqlite3
+sentinel_settings.json
+sentinel_reports/
+backups/
+*.bak
+*.tmp
+*.temp
+*.log
+*.zip
