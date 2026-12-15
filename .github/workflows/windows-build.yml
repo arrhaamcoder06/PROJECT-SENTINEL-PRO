@@ -1,0 +1,45 @@
+
+name: Build PROJECT SENTINEL PRO for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Run tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Build Windows executable
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onedir --name PROJECT_SENTINEL_PRO --collect-all customtkinter --collect-all darkdetect main.py
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: PROJECT-SENTINEL-PRO-Windows
+          path: dist/PROJECT_SENTINEL_PRO/
+          if-no-files-found: error
